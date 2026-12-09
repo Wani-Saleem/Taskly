@@ -1,0 +1,364 @@
+rules_version = "2";
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    function isAdmin() {
+      return hasRole("admin");
+    }
+
+    function isManager() {
+      return hasRole("manager");
+    }
+
+    function isTeamMember() {
+      return isAdmin() || isManager() || hasRole("user");
+    }
+
+    function canReadTask(task) {
+      return isAdmin()
+        || isManager()
+        || (
+          hasRole("user")
+          && (
+            task.assigneeUid == request.auth.uid
+            || task.reporterUid == request.auth.uid
+          )
+        );
+    }
+
+    function isProjectMember(projectId) {
+      return projectId == null
+        || (
+          exists(/databases/$(database)/documents/projects/$(projectId))
+          && request.auth.uid in get(
+            /databases/$(database)/documents/projects/$(projectId)
+          ).data.memberUids
+        );
+    }
+
+    function validRole(role) {
+      return role in ["admin", "manager", "user"];
+    }
+
+    function validTaskStatus(status) {
+      return status in ["todo", "in-progress", "in-review", "done"];
+    }
+
+    function validTaskPriority(priority) {
+      return priority in ["low", "medium", "high"];
+    }
+
+    function validTaskFields(data) {
+      return data.keys().hasOnly([
+          "title",
+          "description",
+          "status",
+          "priority",
+          "issueType",
+          "projectId",
+          "sprintId",
+          "dueDate",
+          "assigneeUid",
+          "assigneeEmail",
+          "reporterUid",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.keys().hasAll([
+          "title",
+          "description",
+          "status",
+          "priority",
+          "assigneeUid",
+          "assigneeEmail",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 120
+        && data.description is string
+        && data.description.size() <= 1000
+        && validTaskStatus(data.status)
+        && validTaskPriority(data.priority)
+        && (!("issueType" in data) || data.issueType in ["task", "story", "bug", "epic"])
+        && (!("projectId" in data) || data.projectId == null || data.projectId is string)
+        && (!("sprintId" in data) || data.sprintId == null || data.sprintId is string)
+        && (!("dueDate" in data) || data.dueDate == null || data.dueDate is string)
+        && (!("reporterUid" in data) || data.reporterUid is string)
+        && (data.assigneeUid == null || data.assigneeUid is string)
+        && (data.assigneeEmail == null || data.assigneeEmail is string)
+        && data.createdBy is string;
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          "name",
+          "username",
+          "email",
+          "role",
+          "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "name",
+          "username",
+          "email",
+          "role",
+          "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.username is string
+        && request.resource.data.email is string
+        && request.resource.data.role == "user"
+        && request.resource.data.createdAt == request.time;
+
+      allow get: if signedIn()
+        && (request.auth.uid == userId || isAdmin() || isManager());
+      allow list: if isAdmin() || isManager();
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["role"])
+        && validRole(request.resource.data.role);
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "name",
+          "username"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.username is string
+        && request.resource.data.username.size() > 0;
+      allow delete: if false;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if canReadTask(resource.data);
+
+      allow create: if isTeamMember()
+        && validTaskFields(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (
+          isAdmin()
+          || isManager()
+          || (
+            isProjectMember(request.resource.data.projectId)
+            && (
+              request.resource.data.assigneeUid == null
+              || request.resource.data.assigneeUid == request.auth.uid
+            )
+          )
+        );
+
+      allow update: if (
+          (isAdmin() || isManager())
+          && validTaskFields(request.resource.data)
+          && resource.data.createdBy == request.resource.data.createdBy
+          && resource.data.createdAt == request.resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "title",
+            "description",
+            "status",
+            "priority",
+            "issueType",
+            "projectId",
+            "sprintId",
+            "dueDate",
+            "assigneeUid",
+            "assigneeEmail",
+            "updatedAt"
+          ])
+          && request.resource.data.updatedAt == request.time
+        ) || (
+          hasRole("user")
+          && resource.data.assigneeUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "status",
+            "updatedAt"
+          ])
+          && validTaskStatus(request.resource.data.status)
+          && request.resource.data.updatedAt == request.time
+        );
+
+      allow delete: if isAdmin();
+
+      match /comments/{commentId} {
+        allow read: if canReadTask(
+          get(/databases/$(database)/documents/tasks/$(taskId)).data
+        );
+        allow create: if canReadTask(
+            get(/databases/$(database)/documents/tasks/$(taskId)).data
+          )
+          && request.resource.data.keys().hasOnly([
+            "body",
+            "authorUid",
+            "authorName",
+            "createdAt"
+          ])
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.body is string
+          && request.resource.data.body.size() > 0
+          && request.resource.data.body.size() <= 1000
+          && request.resource.data.authorName is string
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /projects/{projectId} {
+      allow read: if isAdmin()
+        || isManager()
+        || (
+          hasRole("user")
+          && request.auth.uid in resource.data.memberUids
+        );
+      allow create: if (isAdmin() || isManager())
+        && request.resource.data.keys().hasOnly([
+          "name",
+          "key",
+          "type",
+          "leadUid",
+          "leadName",
+          "memberUids",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.key is string
+        && request.resource.data.key.size() > 0
+        && request.resource.data.memberUids is list
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if (isAdmin() || isManager())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "name",
+          "key",
+          "type",
+          "leadUid",
+          "leadName",
+          "memberUids",
+          "updatedAt"
+        ])
+        && request.resource.data.memberUids is list
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /groups/{groupId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          "name",
+          "defaultRole",
+          "memberUids",
+          "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && validRole(request.resource.data.defaultRole)
+        && request.resource.data.memberUids is list
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "name",
+          "defaultRole",
+          "memberUids"
+        ])
+        && validRole(request.resource.data.defaultRole)
+        && request.resource.data.memberUids is list;
+      allow delete: if isAdmin();
+    }
+
+    match /sprints/{sprintId} {
+      allow read: if isTeamMember();
+      allow create: if (isAdmin() || isManager())
+        && request.resource.data.keys().hasOnly([
+          "projectId",
+          "name",
+          "goal",
+          "status",
+          "startDate",
+          "endDate",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.projectId is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.status in ["planned", "active", "completed"]
+        && request.resource.data.startDate is string
+        && request.resource.data.endDate is string
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if (isAdmin() || isManager())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status",
+          "updatedAt"
+        ])
+        && request.resource.data.status in ["planned", "active", "completed"]
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.recipientUid == request.auth.uid;
+      allow create: if (isAdmin() || isManager())
+        && request.resource.data.keys().hasOnly([
+          "recipientUid",
+          "actorUid",
+          "message",
+          "taskId",
+          "read",
+          "createdAt"
+        ])
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.recipientUid is string
+        && request.resource.data.message is string
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn()
+        && resource.data.recipientUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["read"])
+        && request.resource.data.read is bool;
+      allow delete: if false;
+    }
+
+    match /auditLogs/{entryId} {
+      allow read: if isAdmin();
+      allow create: if isTeamMember()
+        && request.resource.data.keys().hasOnly([
+          "actorUid",
+          "actorName",
+          "action",
+          "target",
+          "createdAt"
+        ])
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.actorName is string
+        && request.resource.data.action is string
+        && request.resource.data.target is string
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

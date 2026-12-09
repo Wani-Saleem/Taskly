@@ -1,0 +1,45 @@
+.custom-button {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* Primary */
+.primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+.primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Secondary */
+.secondary {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+.secondary:hover {
+    background-color: #cbd5e1;
+}
+
+/* Tertiary */
+.tertiary {
+    background-color: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.tertiary:hover {
+    background-color: #eff6ff;
+}
+
+.custom-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
