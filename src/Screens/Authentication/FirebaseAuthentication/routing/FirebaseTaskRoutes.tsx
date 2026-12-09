@@ -1,22 +1,26 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Outlet, useRoutes } from "react-router-dom";
 import { useFirebaseAuth } from "../context/firebaseAuthContext";
-import ForgotPasswordScreen from "../Screens/ForgotPassword";
-import LogInScreen from "../Screens/Login";
-import SignUpScreen from "../Screens/SignUp";
-import TasklyWorkspace from "../Screens/TasklyWorkspace";
 import type { UserRole } from "../services/authServices";
 
+const ForgotPasswordScreen = lazy(() => import("../Screens/ForgotPassword"));
+const LogInScreen = lazy(() => import("../Screens/Login"));
+const SignUpScreen = lazy(() => import("../Screens/SignUp"));
+const TasklyWorkspace = lazy(() => import("../Screens/TasklyWorkspace"));
+
 const roleHome = (role: UserRole) => `/firebase/${role}`;
+
+const RouteFallback = () => (
+  <main className="task-route-state" role="status">
+    Loading your workspace...
+  </main>
+);
 
 const AuthenticatedOnly = () => {
   const { user, isLoading, authError, profileError } = useFirebaseAuth();
 
   if (isLoading) {
-    return (
-      <main className="task-route-state" role="status">
-        Loading your workspace...
-      </main>
-    );
+    return <RouteFallback />;
   }
 
   if (authError || profileError) {
@@ -63,8 +67,8 @@ const RoleHome = () => {
   );
 };
 
-const FirebaseTaskRoutes = () =>
-  useRoutes([
+const FirebaseTaskRoutes = () => {
+  const element = useRoutes([
     { path: "/firebase/login", element: <LogInScreen /> },
     {
       path: "/firebase/forgot-password",
@@ -109,5 +113,8 @@ const FirebaseTaskRoutes = () =>
       ],
     },
   ]);
+
+  return <Suspense fallback={<RouteFallback />}>{element}</Suspense>;
+};
 
 export default FirebaseTaskRoutes;

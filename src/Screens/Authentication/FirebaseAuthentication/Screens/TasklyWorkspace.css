@@ -1446,3 +1446,1208 @@
     flex-direction: column;
   }
 }
+
+
+/* Interactive Jira Kanban & Drawer Enhancements */
+.workspace-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.workspace-board-project-select,
+.workspace-board-search,
+.workspace-board-toolbar select {
+  min-height: 32px;
+  padding: 0 9px;
+  border: 1px solid #cfd6e2;
+  border-radius: 4px;
+  background: #fff;
+  color: #172b4d;
+  font: inherit;
+  font-size: 11px;
+}
+
+.workspace-board-search {
+  width: 170px;
+}
+
+.workspace-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workspace-avatar-filter {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #deebff;
+  color: #0747a6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #cfd6e2;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.workspace-avatar-filter:hover {
+  transform: translateY(-1px);
+  z-index: 2;
+}
+
+.workspace-avatar-filter.is-active {
+  background: #0c66e4;
+  color: #fff;
+  box-shadow: 0 0 0 2px #0c66e4;
+}
+
+.workspace-quick-pill {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  background: #fff;
+  color: #44546f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.workspace-quick-pill:hover {
+  background: #f1f2f4;
+  color: #172b4d;
+}
+
+.workspace-quick-pill.is-active {
+  border-color: #0c66e4;
+  background: #e9f2ff;
+  color: #0c66e4;
+  font-weight: 600;
+}
+
+.workspace-clear-filters {
+  border: 0;
+  background: transparent;
+  color: #0c66e4;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.workspace-clear-filters:hover {
+  text-decoration: underline;
+}
+
+.workspace-board-column {
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.workspace-board-column.is-drag-over {
+  border: 1px dashed #0c66e4;
+  background: #e9f2ff;
+  box-shadow: inset 0 0 0 1px rgba(12, 102, 228, 0.25);
+}
+
+.workspace-count.is-wip-warning {
+  background: #ffebe6;
+  color: #ae2e24;
+  font-weight: 700;
+}
+
+.workspace-issue-card {
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.workspace-issue-card[draggable="true"] {
+  cursor: grab;
+}
+
+.workspace-issue-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.workspace-issue-card:hover {
+  border-color: #85b8ff;
+  box-shadow: 0 3px 8px rgba(9, 30, 66, 0.1);
+  transform: translateY(-1px);
+}
+
+.workspace-issue-card.is-dragging {
+  opacity: 0.45;
+  transform: rotate(1deg);
+}
+
+.workspace-issue-card.is-active-card {
+  border-color: #0c66e4;
+  box-shadow: 0 0 0 2px rgba(12, 102, 228, 0.2);
+}
+
+.workspace-issue-card.is-compact {
+  padding: 8px 9px;
+}
+
+.workspace-issue-card.is-compact .workspace-card-title {
+  margin: 5px 0;
+}
+
+.workspace-issue-key-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workspace-type-icon {
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.type-task {
+  background: #e9f2ff;
+  color: #0c66e4;
+}
+
+.type-story {
+  background: #dcfff1;
+  color: #216e4e;
+}
+
+.type-bug {
+  background: #ffeceb;
+  color: #ca3521;
+}
+
+.type-epic {
+  background: #f3f0ff;
+  color: #5e4db2;
+}
+
+.workspace-card-meta {
+  margin-bottom: 8px;
+}
+
+.workspace-due-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #f1f2f4;
+  color: #44546f;
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.workspace-due-chip.is-overdue {
+  background: #ffeceb;
+  color: #ae2e24;
+  font-weight: 650;
+}
+
+.workspace-card-assignee {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+
+.workspace-avatar-xs {
+  width: 20px;
+  height: 20px;
+  font-size: 8.5px;
+}
+
+.workspace-card-assignee-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-column-add {
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #44546f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.workspace-column-add:hover {
+  background: #dfe1e6;
+  color: #172b4d;
+}
+
+.workspace-quick-create-form {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #0c66e4;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.workspace-quick-create-form input {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #cfd6e2;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.workspace-quick-create-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.workspace-quick-create-actions button {
+  min-height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+/* Slide-Over Issue Drawer */
+.workspace-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(9, 30, 66, 0.36);
+  animation: drawer-fade-in 0.16s ease;
+}
+
+.workspace-drawer {
+  width: min(560px, 100vw);
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -8px 0 28px rgba(9, 30, 66, 0.18);
+  animation: drawer-slide-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.workspace-detail-in-drawer {
+  min-height: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 22px;
+}
+
+.workspace-detail-title-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.workspace-detail-key-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.workspace-copy-key {
+  padding: 2px 6px;
+  border: 1px solid #dfe1e6;
+  border-radius: 3px;
+  background: #f7f8f9;
+  color: #44546f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9.5px;
+}
+
+.workspace-copy-key:hover {
+  background: #e9f2ff;
+  color: #0c66e4;
+}
+
+.workspace-detail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-editable-heading,
+.workspace-editable-desc {
+  border-radius: 4px;
+  cursor: text;
+  transition: background 0.12s ease;
+}
+
+.workspace-editable-heading:hover,
+.workspace-editable-desc:hover {
+  background: #f1f2f4;
+}
+
+.workspace-inline-edit-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.workspace-inline-edit-form input,
+.workspace-inline-edit-form textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #0c66e4;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.workspace-inline-edit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.workspace-inline-date {
+  min-height: 25px;
+  padding: 2px 6px;
+  border: 1px solid #dfe1e6;
+  border-radius: 3px;
+  background: #fff;
+  color: #44546f;
+  font: inherit;
+  font-size: 10px;
+}
+
+/* Backlog Stack */
+.workspace-backlog-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.workspace-backlog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Notification Bell Popover */
+.workspace-bell-wrap {
+  position: relative;
+}
+
+.workspace-bell-button {
+  position: relative;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.workspace-bell-button:hover {
+  background: #f7f8f9;
+}
+
+.workspace-bell-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ca3521;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.workspace-bell-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 310px;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(9, 30, 66, 0.16);
+}
+
+.workspace-bell-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f2f4;
+  font-size: 12px;
+}
+
+.workspace-bell-popover-head button {
+  border: 0;
+  background: transparent;
+  color: #0c66e4;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.workspace-bell-popover-head button:disabled {
+  color: #8590a2;
+  cursor: default;
+}
+
+.workspace-bell-popover-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.workspace-bell-item {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #f1f2f4;
+  background: #fff;
+  color: #172b4d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.workspace-bell-item:hover {
+  background: #f7f8f9;
+}
+
+.workspace-bell-item.is-unread {
+  background: #f0f6ff;
+  font-weight: 600;
+}
+
+.workspace-bell-item small {
+  color: #6b778c;
+  font-size: 10px;
+}
+
+.workspace-bell-empty {
+  margin: 0;
+  padding: 20px 12px;
+  color: #6b778c;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+@keyframes drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(36px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================================================
+   Jira Cloud Multi-Color UI & Full Feature Enhancements
+   ========================================================= */
+
+.workspace-topbar {
+  border-top: 3px solid #0c66e4;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+.workspace-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-brand-mark {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #0c66e4 0%, #6554c0 55%, #00b8d9 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(12, 102, 228, 0.28);
+}
+
+.workspace-create-button {
+  background: linear-gradient(135deg, #0c66e4 0%, #0052cc 100%) !important;
+  box-shadow: 0 2px 6px rgba(12, 102, 228, 0.25);
+}
+
+.workspace-badge-admin {
+  background: linear-gradient(135deg, #f3f0ff 0%, #eae6ff 100%) !important;
+  color: #5e4db2 !important;
+  border: 1px solid #dfd8fd;
+}
+
+.workspace-badge-manager {
+  background: linear-gradient(135deg, #e7f9ff 0%, #d3f1fb 100%) !important;
+  color: #006644 !important;
+  border: 1px solid #b3e6f5;
+}
+
+.workspace-badge-user {
+  background: linear-gradient(135deg, #e9f2ff 0%, #deebff 100%) !important;
+  color: #0c66e4 !important;
+  border: 1px solid #cce0ff;
+}
+
+/* Collapsible Sidebar */
+.workspace-layout {
+  transition: grid-template-columns 0.2s ease;
+}
+
+.workspace-layout.is-sidebar-collapsed {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.workspace-sidebar {
+  position: relative;
+  background: #f4f5f7;
+  border-right: 1px solid #dfe1e6;
+}
+
+.workspace-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #dfe1e6;
+}
+
+.workspace-sidebar-project {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-project-avatar {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #6554c0 0%, #0c66e4 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.workspace-sidebar-project-meta {
+  min-width: 0;
+}
+
+.workspace-sidebar-project-meta strong {
+  display: block;
+  overflow: hidden;
+  color: #172b4d;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-sidebar-project-meta small {
+  display: block;
+  color: #6b778c;
+  font-size: 10px;
+}
+
+.workspace-sidebar-collapse {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dfe1e6;
+  border-radius: 50%;
+  background: #fff;
+  color: #44546f;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.workspace-sidebar-collapse:hover {
+  background: #e9f2ff;
+  border-color: #0c66e4;
+  color: #0c66e4;
+}
+
+.workspace-nav-item {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+}
+
+.workspace-nav-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.workspace-layout.is-sidebar-collapsed .workspace-sidebar h2,
+.workspace-layout.is-sidebar-collapsed .workspace-sidebar-project-meta,
+.workspace-layout.is-sidebar-collapsed .workspace-nav-label,
+.workspace-layout.is-sidebar-collapsed .workspace-nav-count {
+  display: none;
+}
+
+.workspace-layout.is-sidebar-collapsed .workspace-sidebar-header {
+  justify-content: center;
+  flex-direction: column;
+}
+
+.workspace-layout.is-sidebar-collapsed .workspace-nav-item {
+  justify-content: center;
+  padding-inline: 6px;
+}
+
+/* Colorful Kanban Column Headers */
+.workspace-board-column {
+  border-top-width: 3px;
+  border-radius: 6px;
+  background: #f4f5f7;
+}
+
+.workspace-board-column.col-todo {
+  border-top-color: #6b778c;
+}
+
+.workspace-board-column.col-in-progress {
+  border-top-color: #0c66e4;
+  background: #f5f9ff;
+}
+
+.workspace-board-column.col-in-review {
+  border-top-color: #cf9f02;
+  background: #fffdf5;
+}
+
+.workspace-board-column.col-done {
+  border-top-color: #22a06b;
+  background: #f4fbf8;
+}
+
+.workspace-column-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  position: relative;
+}
+
+.workspace-wip-btn {
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #6b778c;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.workspace-wip-btn:hover {
+  background: rgba(9, 30, 66, 0.08);
+  color: #172b4d;
+}
+
+.workspace-wip-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  width: 170px;
+  padding: 10px;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(9, 30, 66, 0.16);
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.workspace-wip-popover input {
+  width: 100%;
+  min-height: 28px;
+  padding: 0 7px;
+  border: 1px solid #cfd6e2;
+  border-radius: 3px;
+  font: inherit;
+}
+
+/* Multi-color Card Edge Stripes */
+.workspace-issue-card {
+  border-left-width: 3px;
+  border-radius: 5px;
+}
+
+.workspace-issue-card.stripe-high {
+  border-left-color: #e2483d;
+}
+
+.workspace-issue-card.stripe-medium {
+  border-left-color: #e56910;
+}
+
+.workspace-issue-card.stripe-low {
+  border-left-color: #22a06b;
+}
+
+.workspace-issue-card.stripe-epic {
+  border-left-color: #8270db;
+}
+
+.workspace-issue-card.stripe-story {
+  border-left-color: #22a06b;
+}
+
+.workspace-issue-card.stripe-bug {
+  border-left-color: #e2483d;
+}
+
+.workspace-issue-card.stripe-task {
+  border-left-color: #1d7afc;
+}
+
+/* Card Badges: Epic, Labels, Subtasks, Story Points */
+.workspace-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.workspace-epic-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #f3f0ff;
+  border: 1px solid #dfd8fd;
+  color: #5e4db2;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workspace-epic-tag:hover {
+  background: #dfd8fd;
+}
+
+.workspace-label-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.workspace-label-remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.workspace-label-remove:hover {
+  opacity: 1;
+}
+
+.workspace-card-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workspace-subtask-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #f1f2f4;
+  color: #44546f;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.workspace-subtask-chip.is-all-done {
+  background: #dcfff1;
+  color: #216e4e;
+}
+
+.workspace-points-badge {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: #dfe1e6;
+  color: #172b4d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Board Shell with Optional Epic Panel */
+.workspace-board-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.workspace-board-shell.has-epic-panel {
+  grid-template-columns: 235px minmax(0, 1fr);
+}
+
+.workspace-epic-panel {
+  padding: 12px;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.06);
+}
+
+.workspace-epic-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.workspace-epic-panel-head h3 {
+  margin: 0;
+  color: #5e4db2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace-epic-list {
+  display: grid;
+  gap: 7px;
+}
+
+.workspace-epic-item {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid #dfe1e6;
+  border-left: 3px solid #8270db;
+  border-radius: 5px;
+  background: #faf9ff;
+  color: #172b4d;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.workspace-epic-item:hover {
+  border-color: #8270db;
+  background: #f3f0ff;
+}
+
+.workspace-epic-item.is-active {
+  border-color: #5e4db2;
+  background: #eae6ff;
+  box-shadow: 0 0 0 1px #8270db;
+}
+
+.workspace-epic-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.workspace-epic-progress-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfe1e6;
+}
+
+.workspace-epic-progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8270db 0%, #22a06b 100%);
+}
+
+/* View Settings Popover */
+.workspace-view-settings-wrap {
+  position: relative;
+}
+
+.workspace-view-settings-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 245px;
+  padding: 12px;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(9, 30, 66, 0.18);
+  display: grid;
+  gap: 10px;
+}
+
+.workspace-view-settings-popover h4 {
+  margin: 0 0 4px;
+  color: #44546f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.workspace-view-settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #172b4d;
+  cursor: pointer;
+}
+
+/* Swimlanes */
+.workspace-swimlane-list {
+  display: grid;
+  gap: 14px;
+}
+
+.workspace-swimlane {
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.workspace-swimlane-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid #dfe1e6;
+  background: linear-gradient(90deg, #f4f5f7 0%, #ffffff 100%);
+  color: #172b4d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.workspace-swimlane-header:hover {
+  background: #ebecf0;
+}
+
+.workspace-swimlane-body {
+  padding: 10px;
+}
+
+/* Drawer Subtasks & Labels */
+.workspace-drawer-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f2f4;
+}
+
+.workspace-drawer-section h3 {
+  margin: 0 0 8px;
+  color: #172b4d;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.workspace-subtask-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #44546f;
+  font-size: 10.5px;
+}
+
+.workspace-subtask-progress-track {
+  flex: 1 1 auto;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfe1e6;
+}
+
+.workspace-subtask-progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0c66e4 0%, #22a06b 100%);
+  transition: width 0.2s ease;
+}
+
+.workspace-subtask-list {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.workspace-subtask-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  background: #fafbfc;
+  font-size: 11.5px;
+}
+
+.workspace-subtask-row.is-done span {
+  color: #6b778c;
+  text-decoration: line-through;
+}
+
+.workspace-subtask-row span {
+  flex: 1 1 auto;
+}
+
+.workspace-subtask-delete {
+  border: 0;
+  background: transparent;
+  color: #6b778c;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.workspace-subtask-delete:hover {
+  color: #ca3521;
+}
+
+.workspace-subtask-form,
+.workspace-label-form {
+  display: flex;
+  gap: 6px;
+}
+
+.workspace-subtask-form input,
+.workspace-label-form input {
+  flex: 1 1 auto;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid #cfd6e2;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.workspace-label-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.workspace-label-suggest-btn {
+  padding: 2px 6px;
+  border: 1px dashed #cfd6e2;
+  border-radius: 3px;
+  background: #fff;
+  color: #44546f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
+.workspace-label-suggest-btn:hover {
+  border-color: #0c66e4;
+  color: #0c66e4;
+}
+
+/* Colorful Report Cards */
+.workspace-report-metrics > div:nth-child(1) {
+  border-top: 3px solid #0c66e4;
+  background: #f5f9ff;
+}
+
+.workspace-report-metrics > div:nth-child(2) {
+  border-top: 3px solid #22a06b;
+  background: #f4fbf8;
+}
+
+.workspace-report-metrics > div:nth-child(3) {
+  border-top: 3px solid #cf9f02;
+  background: #fffdf5;
+}
+
+@media (max-width: 960px) {
+  .workspace-board-shell.has-epic-panel {
+    grid-template-columns: 1fr;
+  }
+}

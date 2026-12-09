@@ -3,12 +3,14 @@ import type { ChangeEvent, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../../../components/Button/Button";
 import Input from "../../../../components/Input/Input";
+import { useToast } from "../../../../components/Toast/ToastProvider";
 import { useFirebaseAuth } from "../context/firebaseAuthContext";
 import { getFirebaseAuthErrorMessage } from "../services/authServices";
 import "./style.css";
 
 const ForgotPasswordScreen = () => {
   const { resetPassword } = useFirebaseAuth();
+  const { showToast } = useToast();
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -28,11 +30,18 @@ const ForgotPasswordScreen = () => {
 
     try {
       await resetPassword(email.trim());
-      setStatusMessage(
-        "If an account exists for this email, you'll receive a password reset link shortly.",
-      );
+      const msg =
+        "If an account exists for this email, you'll receive a password reset link shortly.";
+      setStatusMessage(msg);
+      showToast({
+        title: "Reset link sent",
+        description: msg,
+        variant: "success",
+      });
     } catch (error) {
-      setErrorMessage(getFirebaseAuthErrorMessage(error, "password-reset"));
+      const msg = getFirebaseAuthErrorMessage(error, "password-reset");
+      setErrorMessage(msg);
+      showToast({ title: "Reset failed", description: msg, variant: "error" });
     } finally {
       setIsSubmitting(false);
     }
@@ -42,11 +51,15 @@ const ForgotPasswordScreen = () => {
     <main className="auth-page">
       <section
         className="auth-layout"
+        style={{ maxWidth: "430px" }}
         aria-labelledby="firebase-forgot-password-heading"
       >
         <div className="auth-content">
           <div className="auth-brand" aria-label="Taskly">
-            Taskly
+            <span className="auth-brand-mark" aria-hidden="true">
+              T
+            </span>
+            <span>Taskly</span>
           </div>
           <p className="auth-eyebrow">ACCOUNT RECOVERY</p>
           <h1 className="auth-title" id="firebase-forgot-password-heading">
@@ -90,7 +103,8 @@ const ForgotPasswordScreen = () => {
           </form>
 
           <p className="auth-switch">
-            Remember your password? <Link to="/firebase/login">Back to log in</Link>
+            Remember your password?{" "}
+            <Link to="/firebase/login">Back to log in</Link>
           </p>
         </div>
       </section>
